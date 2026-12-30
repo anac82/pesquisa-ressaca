@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>A ressaca piora com a idade? · 365 Probabilidades</title>
-<meta name="description" content="Pesquisa anônima de 1 minuto do projeto 365 Probabilidades. Vale para quem bebeu e para quem não bebeu.">
+<meta name="description" content="Bebeu ontem? Pesquisa anônima de 1 minuto do projeto 365 Probabilidades sobre o dia seguinte.">
 <meta property="og:title" content="A ressaca piora com a idade?">
-<meta property="og:description" content="Pesquisa anônima de 1 minuto. Vale para quem bebeu e para quem não bebeu.">
+<meta property="og:description" content="Bebeu ontem? Pesquisa anônima de 1 minuto sobre o dia seguinte.">
 <meta name="theme-color" content="#0d0d0d">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -83,7 +83,7 @@
    ============================================================ */
 const CONFIG = {
   ENDPOINT: 'https://script.google.com/macros/s/AKfycbz6ibophMo3dT7zReYX98OcVwIGt2kkqxNSISCZ3-kMnrHlUIl0QYIMFFVeu69_dKRP/exec',
-  VERSAO: '0.2-piloto'
+  VERSAO: '0.3-piloto'
 };
 
 const bebeu = r => r.bebeu === 'sim';
@@ -92,8 +92,8 @@ const COMPARA = [['menor','Menor'],['igual','Igual'],['maior','Maior']];
 const SIMNAO = [['sim','Sim'],['nao','Não']];
 
 const PASSOS = [
-  {id:'consentimento', tipo:'escolha', kicker:'Pesquisa de 1 minuto', titulo:'A ressaca piora com a idade?',
-   ajuda:'<p>Pesquisa independente de Ana Carolina Alexandrino, do projeto 365 Probabilidades, sobre como as pessoas se sentem no dia seguinte. Pode responder quem bebeu e quem não bebeu na noite passada.</p><p>É voluntária e anônima. Não pede nome, e-mail nem telefone, e os resultados serão publicados só em conjunto. A página guarda um código aleatório neste aparelho, apenas para saber quando a mesma pessoa responde em dias diferentes.</p><p>Esta pesquisa não incentiva o consumo de álcool.</p>',
+  {id:'consentimento', tipo:'escolha', kicker:'Bebeu ontem? Pesquisa de 1 minuto', titulo:'A ressaca piora com a idade?',
+   ajuda:'<p>Pesquisa independente de Ana Carolina Alexandrino, do projeto 365 Probabilidades, sobre como as pessoas se sentem no dia seguinte a uma noite em que beberam. Responda no dia seguinte, do jeito que você estiver, com ou sem ressaca.</p><p>É voluntária e anônima. Não pede nome, e-mail nem telefone, e os resultados serão publicados só em conjunto. A página guarda um código aleatório neste aparelho, apenas para saber quando a mesma pessoa responde em dias diferentes.</p><p>Esta pesquisa não incentiva o consumo de álcool.</p>',
    opcoes:[['sim','Tenho 18 anos ou mais e aceito participar'],['nao','Não quero participar']]},
   {id:'idade', tipo:'numero', kicker:'Sobre você', titulo:'Qual é a sua idade?', min:18, max:99, inteiro:true, unidade:'anos'},
   {id:'sexo', tipo:'escolha', kicker:'Sobre você', titulo:'Sexo', opcoes:[['f','Feminino'],['m','Masculino'],['nd','Prefiro não dizer']]},
@@ -108,7 +108,7 @@ const PASSOS = [
   {id:'efeito', tipo:'escolha', quando:bebeu, kicker:'A noite passada', titulo:'Você sentiu o efeito do álcool?', opcoes:[['nao','Não'],['pouco','Um pouco'],['muito','Muito']]},
   {id:'ressaca', tipo:'escolha', quando:bebeu, kicker:'Hoje', titulo:'Como está a sua ressaca hoje?', opcoes:[['nenhuma','Nenhuma'],['leve','Leve'],['forte','Forte']]},
   {id:'nunca_mais', tipo:'escolha', quando:bebeu, kicker:'Hoje', titulo:'Hoje você pensou ou disse "nunca mais bebo"?', opcoes:SIMNAO},
-  {id:'crenca_25', tipo:'escolha', quando:tem30, pular:'Não bebo ou não sei dizer', kicker:'Para terminar', titulo:'Comparada aos seus 25 anos, a sua ressaca hoje em dia é', opcoes:[['melhor','Melhor'],['igual','Igual'],['pior','Pior']]},
+  {id:'crenca_25', tipo:'escolha', quando:tem30, pular:'Não bebo ou não sei dizer', kicker:'Para terminar', titulo:'Comparada aos seus 25 anos, a sua ressaca hoje em dia é', opcoes:[['melhor','Mais leve'],['igual','Igual'],['pior','Mais forte']]},
   {id:'bebe_25', tipo:'escolha', quando:tem30, pular:'Não bebo ou não sei dizer', kicker:'Para terminar', titulo:'Comparado aos seus 25 anos, numa noite de festa você hoje bebe', opcoes:[['menos','Menos'],['mesmo','O mesmo'],['mais','Mais']]}
 ];
 
@@ -123,6 +123,7 @@ const el = (tag, attrs={}, ...filhos) => { const n=document.createElement(tag); 
 function guardar(chave, valor){ try{ localStorage.setItem(chave, valor); }catch(e){} }
 function ler(chave){ try{ return localStorage.getItem(chave); }catch(e){ return null; } }
 function novoId(){ try{ if(crypto.randomUUID) return crypto.randomUUID(); }catch(e){} return 'r-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10); }
+
 function visiveis(){ return PASSOS.filter(p => !p.quando || p.quando(R)); }
 function progresso(){
   const v = visiveis(); const i = Math.max(0, v.indexOf(PASSOS[atual]));
@@ -279,10 +280,10 @@ function resultado(e, estado){
   const nos = [el('p',{class:'kicker'},'Obrigada! A sua resposta de hoje'), el('div',{class:'grande',style:'font-size:clamp(40px,12vw,64px);margin:6px 0 16px'},grande)];
   linhas.forEach(([n,v])=> nos.push(el('div',{class:'par'}, el('div',{class:'nome'},n), el('div',{style:'font-family:var(--serif);font-size:22px'},v))));
   nos.push(el('div',{class:'ajuda',style:'margin-top:18px'},
-    el('p',{},'Você pode responder de novo em outro dia. A resposta que mais ajuda é a da manhã seguinte a uma noite em que você bebeu.'),
+    el('p',{},'Salve este link e responda de novo na próxima vez que você beber.'),
     el('p',{},'O resultado geral sai no 365 Probabilidades. Quanto mais gente de idades diferentes responder, melhor a pesquisa.')));
   const url = location.href.split('#')[0].split('?')[0];
-  const texto = 'Respondi à pesquisa do 365 Probabilidades sobre ressaca e idade. Leva 1 minuto, é anônima e vale para quem bebeu e para quem não bebeu.';
+  const texto = 'Bebeu ontem? Respondi à pesquisa do 365 Probabilidades sobre ressaca e idade. Leva 1 minuto e é anônima.';
   const aviso = el('div',{class:'erro',style:'color:var(--cinza)'});
   nos.push(el('div',{class:'acoes'}, el('button',{class:'principal',type:'button',onclick:async()=>{
     try{ if(navigator.share){ await navigator.share({title:'A ressaca piora com a idade?',text:texto,url}); return; } }catch(err){ if(err && err.name==='AbortError') return; }
@@ -296,7 +297,7 @@ function inicio(){
   if(!CONFIG.ENDPOINT) document.getElementById('aviso-teste').hidden=false;
   if(Number(ler('ressaca365_n'))>0){
     tela.append(el('p',{class:'kicker'},'365 Probabilidades'), el('h1',{},'Que bom ver você de novo'),
-      el('div',{class:'ajuda'},el('p',{},'Você já respondeu neste aparelho. Pode responder outra vez, pensando em como você está hoje.')),
+      el('div',{class:'ajuda'},el('p',{},'Você já respondeu neste aparelho. Se bebeu de novo ontem, responda outra vez, pensando em como você está hoje.')),
       el('div',{class:'opcoes'},
         el('button',{class:'op',type:'button',onclick:mostrar},'Sou eu, quero responder de novo'),
         el('button',{class:'op',type:'button',onclick:()=>{ outraPessoa=true; mostrar(); }},'É outra pessoa respondendo')));

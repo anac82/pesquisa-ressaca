@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A ressaca piora com a idade? · 365 Probabilidades</title>
+<meta name="description" content="Pesquisa anônima de 1 minuto do projeto 365 Probabilidades. Vale para quem bebeu e para quem não bebeu.">
+<meta property="og:title" content="A ressaca piora com a idade?">
+<meta property="og:description" content="Pesquisa anônima de 1 minuto. Vale para quem bebeu e para quem não bebeu.">
+<meta name="theme-color" content="#0d0d0d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --fundo:#0d0d0d; --cartao:#161613; --linha:#2a2a26;
+    --ouro:#c9a14a; --vermelho:#c0392b; --verde:#2a8a82;
+    --texto:#f0efe9; --cinza:#8d8c85;
+    --serif:'Playfair Display',Georgia,serif;
+    --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+    --sans:'IBM Plex Sans',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--fundo);color:var(--texto);font-family:var(--sans);-webkit-text-size-adjust:100%}
+  body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+  .barra{height:4px;background:var(--linha)}
+  .barra i{display:block;height:100%;width:0;background:var(--ouro);transition:width .25s ease}
+  header{display:flex;justify-content:space-between;align-items:center;padding:14px 20px 0;font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--cinza)}
+  header b{color:var(--ouro);font-weight:500}
+  .teste{background:var(--vermelho);color:#fff;font-family:var(--mono);font-size:12px;text-align:center;padding:6px 10px}
+  main{flex:1;width:100%;max-width:560px;margin:0 auto;padding:28px 20px 24px;display:flex;flex-direction:column}
+  .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--ouro);margin:0 0 14px;text-transform:uppercase}
+  h1{font-family:var(--serif);font-weight:700;font-size:clamp(26px,7vw,34px);line-height:1.2;margin:0 0 14px}
+  .ajuda{color:#cfcdc5;font-size:16px;line-height:1.55;margin:0 0 20px}
+  .ajuda p{margin:0 0 10px}
+  .opcoes{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+  button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .op{background:var(--cartao);border:1px solid var(--linha);border-radius:12px;padding:16px 16px;text-align:left;font-size:17px;line-height:1.3;min-height:56px;transition:border-color .12s,background .12s}
+  .op:hover{border-color:#4a4942}
+  .op[aria-pressed="true"]{border-color:var(--ouro);background:#221d10}
+  .op.multi::before{content:"";display:inline-block;width:18px;height:18px;border:1.5px solid var(--cinza);border-radius:4px;margin-right:12px;vertical-align:-3px}
+  .op.multi[aria-pressed="true"]::before{background:var(--ouro);border-color:var(--ouro);box-shadow:inset 0 0 0 3px #221d10}
+  .escala{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:6px}
+  .escala button{background:var(--cartao);border:1px solid var(--linha);border-radius:12px;height:58px;font-family:var(--mono);font-size:20px}
+  .escala button[aria-pressed="true"]{border-color:var(--ouro);background:var(--ouro);color:#0d0d0d;font-weight:500}
+  .rotulos{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px;color:var(--cinza);margin-top:10px}
+  input[type=text],input[type=time]{width:100%;background:var(--cartao);border:1px solid var(--linha);border-radius:12px;color:var(--texto);font-family:var(--mono);font-size:24px;padding:16px;min-height:64px;color-scheme:dark}
+  input:focus,button:focus-visible{outline:2px solid var(--ouro);outline-offset:2px}
+  .unidade{font-family:var(--mono);font-size:13px;color:var(--cinza);margin-top:8px}
+  .erro{color:#ff8a7a;font-size:14px;min-height:20px;margin-top:10px}
+  .acoes{display:flex;gap:10px;margin-top:22px;align-items:center}
+  .principal{background:var(--ouro);color:#0d0d0d;border:0;border-radius:12px;padding:16px 22px;font-weight:600;font-size:17px;min-height:56px;flex:1}
+  .principal:disabled{opacity:.35;cursor:not-allowed}
+  .secundario{background:transparent;border:1px solid var(--linha);border-radius:12px;padding:16px 18px;font-size:16px;min-height:56px;color:#cfcdc5}
+  .voltar{background:none;border:0;color:var(--cinza);font-family:var(--mono);font-size:13px;padding:14px 0;margin-top:auto;align-self:flex-start}
+  footer{font-family:var(--mono);font-size:11px;color:var(--cinza);text-align:center;padding:10px 20px 18px}
+  footer a{color:var(--ouro);text-decoration:none}
+  .grande{font-family:var(--serif);font-size:clamp(64px,22vw,110px);color:var(--ouro);line-height:1;margin:4px 0 6px}
+  .par{margin:16px 0}
+  .par .nome{font-size:14px;color:#cfcdc5;margin-bottom:6px;display:flex;justify-content:space-between}
+  .par .nome span{font-family:var(--mono);color:var(--cinza)}
+  .trilho{height:10px;background:var(--linha);border-radius:6px;overflow:hidden;margin-bottom:4px}
+  .trilho i{display:block;height:100%;border-radius:6px}
+  .trilho i.n{background:var(--verde)} .trilho i.h{background:var(--ouro)}
+  .legenda{font-family:var(--mono);font-size:12px;color:var(--cinza);display:flex;gap:16px;margin:6px 0 2px}
+  .legenda b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+  details{margin-top:18px;font-family:var(--mono);font-size:12px;color:var(--cinza)}
+  pre{white-space:pre-wrap;word-break:break-word;background:var(--cartao);padding:12px;border-radius:8px}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="barra" aria-hidden="true"><i id="prog"></i></div>
+<div id="aviso-teste" class="teste" hidden>MODO DE TESTE · as respostas não estão sendo gravadas</div>
+<header><span>365 PROBABILIDADES</span><b id="conta"></b></header>
+<main id="tela" aria-live="polite"></main>
+<footer>Pesquisa anônima · <a href="https://www.instagram.com/365probabilidades" target="_blank" rel="noopener">@365probabilidades</a></footer>
+
+<script>
+/* ============================================================
+   CONFIGURAÇÃO · cole aqui o endereço do Apps Script (termina em /exec)
+   Enquanto estiver vazio, a página roda em modo de teste e não grava nada.
+   ============================================================ */
+const CONFIG = {
+  ENDPOINT: 'https://script.google.com/macros/s/AKfycbz6ibophMo3dT7zReYX98OcVwIGt2kkqxNSISCZ3-kMnrHlUIl0QYIMFFVeu69_dKRP/exec',
+  VERSAO: '0.2-piloto'
+};
+
+const bebeu = r => r.bebeu === 'sim';
+const tem30 = r => Number(r.idade) >= 30;
+const COMPARA = [['menor','Menor'],['igual','Igual'],['maior','Maior']];
+const SIMNAO = [['sim','Sim'],['nao','Não']];
+
+const PASSOS = [
+  {id:'consentimento', tipo:'escolha', kicker:'Pesquisa de 1 minuto', titulo:'A ressaca piora com a idade?',
+   ajuda:'<p>Pesquisa independente de Ana Carolina Alexandrino, do projeto 365 Probabilidades, sobre como as pessoas se sentem no dia seguinte. Pode responder quem bebeu e quem não bebeu na noite passada.</p><p>É voluntária e anônima. Não pede nome, e-mail nem telefone, e os resultados serão publicados só em conjunto. A página guarda um código aleatório neste aparelho, apenas para saber quando a mesma pessoa responde em dias diferentes.</p><p>Esta pesquisa não incentiva o consumo de álcool.</p>',
+   opcoes:[['sim','Tenho 18 anos ou mais e aceito participar'],['nao','Não quero participar']]},
+  {id:'idade', tipo:'numero', kicker:'Sobre você', titulo:'Qual é a sua idade?', min:18, max:99, inteiro:true, unidade:'anos'},
+  {id:'sexo', tipo:'escolha', kicker:'Sobre você', titulo:'Sexo', opcoes:[['f','Feminino'],['m','Masculino'],['nd','Prefiro não dizer']]},
+  {id:'disp_fisica', tipo:'escolha', kicker:'Hoje', titulo:'Comparada a um dia normal, a sua disposição para atividade física hoje está', opcoes:COMPARA},
+  {id:'vontade_beber', tipo:'escolha', kicker:'Hoje', titulo:'Comparada a um dia normal, a sua vontade de beber álcool hoje está', opcoes:COMPARA},
+  {id:'dormiu_menos', tipo:'escolha', kicker:'Hoje', titulo:'Você dormiu menos do que o normal esta noite?', opcoes:SIMNAO},
+  {id:'dia', tipo:'escolha', kicker:'Hoje', titulo:'O seu dia hoje é', opcoes:[['livre','Livre'],['algumas','Com algumas obrigações'],['cheio','Cheio']]},
+  {id:'bebeu', tipo:'escolha', kicker:'A noite passada', titulo:'Você bebeu álcool na noite passada?', opcoes:SIMNAO},
+  {id:'doses', tipo:'escolha', quando:bebeu, kicker:'A noite passada', titulo:'Quantas doses?',
+   ajuda:'Uma dose equivale a 1 lata de cerveja, 1 taça de vinho ou espumante ou 1 dose de destilado. Um drinque costuma ter 1 ou 2 doses.',
+   opcoes:[['1_2','1 ou 2'],['3_5','3 a 5'],['6_mais','6 ou mais']]},
+  {id:'efeito', tipo:'escolha', quando:bebeu, kicker:'A noite passada', titulo:'Você sentiu o efeito do álcool?', opcoes:[['nao','Não'],['pouco','Um pouco'],['muito','Muito']]},
+  {id:'ressaca', tipo:'escolha', quando:bebeu, kicker:'Hoje', titulo:'Como está a sua ressaca hoje?', opcoes:[['nenhuma','Nenhuma'],['leve','Leve'],['forte','Forte']]},
+  {id:'nunca_mais', tipo:'escolha', quando:bebeu, kicker:'Hoje', titulo:'Hoje você pensou ou disse "nunca mais bebo"?', opcoes:SIMNAO},
+  {id:'crenca_25', tipo:'escolha', quando:tem30, pular:'Não bebo ou não sei dizer', kicker:'Para terminar', titulo:'Comparada aos seus 25 anos, a sua ressaca hoje em dia é', opcoes:[['melhor','Melhor'],['igual','Igual'],['pior','Pior']]},
+  {id:'bebe_25', tipo:'escolha', quando:tem30, pular:'Não bebo ou não sei dizer', kicker:'Para terminar', titulo:'Comparado aos seus 25 anos, numa noite de festa você hoje bebe', opcoes:[['menos','Menos'],['mesmo','O mesmo'],['mais','Mais']]}
+];
+
+const COLUNAS = ['id','aparelho','n_resposta_aparelho','versao','enviado_em_local','fuso_min','idade','sexo','disp_fisica','vontade_beber','dormiu_menos','dia','bebeu','doses','efeito','ressaca','nunca_mais','crenca_25','bebe_25'];
+
+const R = {};            // respostas
+const trilha = [];       // histórico para o botão voltar
+let atual = 0;
+const tela = document.getElementById('tela');
+const el = (tag, attrs={}, ...filhos) => { const n=document.createElement(tag); for(const k in attrs){ if(k==='class') n.className=attrs[k]; else if(k==='html') n.innerHTML=attrs[k]; else if(k.startsWith('on')) n.addEventListener(k.slice(2),attrs[k]); else if(attrs[k]!==false && attrs[k]!=null) n.setAttribute(k,attrs[k]); } filhos.flat().forEach(f=>{ if(f!=null) n.append(f); }); return n; };
+
+function guardar(chave, valor){ try{ localStorage.setItem(chave, valor); }catch(e){} }
+function ler(chave){ try{ return localStorage.getItem(chave); }catch(e){ return null; } }
+function novoId(){ try{ if(crypto.randomUUID) return crypto.randomUUID(); }catch(e){} return 'r-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10); }
+function visiveis(){ return PASSOS.filter(p => !p.quando || p.quando(R)); }
+function progresso(){
+  const v = visiveis(); const i = Math.max(0, v.indexOf(PASSOS[atual]));
+  document.getElementById('prog').style.width = Math.round(100*i/v.length)+'%';
+  document.getElementById('conta').textContent = '#RESSACA';
+}
+function proximo(){
+  let i = atual+1;
+  while(i<PASSOS.length && PASSOS[i].quando && !PASSOS[i].quando(R)){ delete R[PASSOS[i].id]; i++; }
+  trilha.push(atual);
+  if(i>=PASSOS.length) return finalizar();
+  atual = i; mostrar();
+}
+function voltar(){ if(!trilha.length) return; atual = trilha.pop(); mostrar(); }
+
+function cabecalho(p){
+  const nos = [];
+  if(p.kicker) nos.push(el('p',{class:'kicker'},p.kicker));
+  nos.push(el('h1',{id:'pergunta',tabindex:'-1'},p.titulo));
+  if(p.ajuda) nos.push(el('div',{class:'ajuda',html:p.ajuda.startsWith('<')?p.ajuda:'<p>'+p.ajuda+'</p>'}));
+  return nos;
+}
+function botaoVoltar(){ return trilha.length ? el('button',{class:'voltar',type:'button',onclick:voltar},'← voltar') : null; }
+
+function mostrar(){
+  const p = PASSOS[atual]; tela.innerHTML=''; progresso();
+  const nos = cabecalho(p);
+  if(p.tipo==='info'){
+    nos.push(el('div',{class:'acoes'}, el('button',{class:'principal',type:'button',onclick:proximo},'Continuar')));
+  }
+  if(p.tipo==='escolha'){
+    const grupo = el('div',{class:'opcoes',role:'group','aria-labelledby':'pergunta'});
+    p.opcoes.forEach(([v,t])=> grupo.append(el('button',{class:'op',type:'button','aria-pressed':String(R[p.id]===v),onclick:(ev)=>{
+      R[p.id]=v; [...grupo.children].forEach(b=>b.setAttribute('aria-pressed','false')); ev.currentTarget.setAttribute('aria-pressed','true');
+      if(p.id==='consentimento' && v==='nao') return encerrar('Tudo bem', 'Obrigada pela visita. Nenhuma informação foi gravada.');
+      setTimeout(proximo,180);
+    }},t)));
+    nos.push(grupo);
+    if(p.pular) nos.push(el('div',{class:'acoes'}, el('button',{class:'secundario',type:'button',style:'flex:1',onclick:()=>{ R[p.id]='pulou'; proximo(); }},p.pular)));
+  }
+  if(p.tipo==='escala'){
+    const grade = el('div',{class:'escala',role:'group','aria-labelledby':'pergunta'});
+    for(let n=0;n<=10;n++) grade.append(el('button',{type:'button','aria-label':'nota '+n,'aria-pressed':String(R[p.id]===n),onclick:(e)=>{
+      R[p.id]=n; [...grade.children].forEach(b=>b.setAttribute('aria-pressed','false')); e.currentTarget.setAttribute('aria-pressed','true'); setTimeout(proximo,180);
+    }},String(n)));
+    nos.push(grade, el('div',{class:'rotulos'}, el('span',{},'0 · '+p.lo), el('span',{},p.hi+' · 10')));
+  }
+  if(p.tipo==='multi'){
+    const marcados = new Set(R[p.id]||[]);
+    const grupo = el('div',{class:'opcoes',role:'group','aria-labelledby':'pergunta'});
+    const cont = el('button',{class:'principal',type:'button',onclick:()=>{ R[p.id]=[...marcados]; proximo(); }},'Continuar');
+    const pintar = ()=>{ [...grupo.children].forEach(b=>b.setAttribute('aria-pressed',String(marcados.has(b.dataset.v)))); cont.disabled = marcados.size===0; };
+    p.opcoes.forEach(([v,t])=> grupo.append(el('button',{class:'op multi',type:'button','data-v':v,onclick:()=>{
+      if(marcados.has(v)) marcados.delete(v);
+      else { if(p.exclusiva){ if(v===p.exclusiva) marcados.clear(); else marcados.delete(p.exclusiva); } marcados.add(v); }
+      pintar();
+    }},t)));
+    nos.push(grupo, el('div',{class:'acoes'},cont)); pintar();
+  }
+  if(p.tipo==='numero' || p.tipo==='texto' || p.tipo==='hora'){
+    const erro = el('div',{class:'erro',role:'alert'});
+    const campo = el('input',{id:'campo','aria-labelledby':'pergunta',
+      type: p.tipo==='hora'?'time':'text',
+      inputmode: p.tipo==='numero'?(p.inteiro?'numeric':'decimal'):null,
+      maxlength: p.tipo==='texto'?p.max:(p.tipo==='numero'?6:null),
+      placeholder: p.exemplo||'', autocomplete:'off'});
+    if(R[p.id]!=null) campo.value = R[p.id];
+    const validar = ()=>{
+      const bruto = campo.value.trim().replace(',','.');
+      if(bruto===''){ if(p.opcional){ delete R[p.id]; return true; } erro.textContent='Preencha para continuar.'; return false; }
+      if(p.tipo==='numero'){
+        const n = Number(bruto);
+        if(!isFinite(n) || (p.inteiro && !Number.isInteger(n))){ erro.textContent='Digite um número.'; return false; }
+        if(p.id==='idade' && n<18){ encerrar('Só para maiores de 18','Esta pesquisa é só para quem tem 18 anos ou mais. Obrigada pela visita. Nenhuma informação foi gravada.'); return null; }
+        if(n<p.min || n>p.max){ erro.textContent='Digite um valor entre '+p.min+' e '+p.max+'.'; return false; }
+        R[p.id]=n; return true;
+      }
+      R[p.id]=bruto.slice(0,p.max||200); return true;
+    };
+    const seguir = ()=>{ const ok = validar(); if(ok) proximo(); };
+    campo.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); seguir(); } });
+    campo.addEventListener('input',()=>{ erro.textContent=''; });
+    nos.push(campo);
+    if(p.unidade) nos.push(el('div',{class:'unidade'},p.unidade));
+    nos.push(erro);
+    const acoes = el('div',{class:'acoes'}, el('button',{class:'principal',type:'button',onclick:seguir},'Continuar'));
+    if(p.opcional) acoes.append(el('button',{class:'secundario',type:'button',onclick:()=>{ delete R[p.id]; proximo(); }},'Pular'));
+    nos.push(acoes);
+  }
+  nos.push(botaoVoltar());
+  tela.append(...nos.filter(Boolean));
+  const campo = document.getElementById('campo');
+  if(campo && window.matchMedia('(min-width:700px)').matches) campo.focus(); else document.getElementById('pergunta').focus({preventScroll:true});
+  window.scrollTo(0,0);
+}
+
+function encerrar(titulo, texto){
+  tela.innerHTML=''; document.getElementById('prog').style.width='0'; document.getElementById('conta').textContent='';
+  tela.append(el('p',{class:'kicker'},'365 Probabilidades'), el('h1',{},titulo), el('div',{class:'ajuda'},el('p',{},texto)));
+}
+
+let outraPessoa = false;
+function codigoAparelho(){
+  if(outraPessoa) return novoId();
+  let c = ler('ressaca365_aparelho');
+  if(!c){ c = novoId(); guardar('ressaca365_aparelho', c); c = ler('ressaca365_aparelho') || ''; }
+  return c;
+}
+function montarEnvio(){
+  const p = {};
+  COLUNAS.forEach(c=>{ if(R[c]!==undefined) p[c]=R[c]; });
+  p.id = novoId(); p.versao = CONFIG.VERSAO;
+  p.aparelho = codigoAparelho();
+  p.n_resposta_aparelho = outraPessoa ? 1 : (Number(ler('ressaca365_n'))||0) + 1;
+  const d = new Date(); p.enviado_em_local = d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+  p.fuso_min = -d.getTimezoneOffset();
+  if(Number(R.idade)<30){ p.crenca_25='menos_de_30'; p.bebe_25='menos_de_30'; }
+  return p;
+}
+function marcarRespondido(e){ if(!outraPessoa) guardar('ressaca365_n', String(e.n_resposta_aparelho)); try{ localStorage.removeItem('ressaca365_pendente'); }catch(x){} }
+async function enviar(p){
+  if(!CONFIG.ENDPOINT) return 'teste';
+  const corpo = JSON.stringify(p), cab = {'Content-Type':'text/plain;charset=utf-8'};
+  try{
+    const r = await fetch(CONFIG.ENDPOINT,{method:'POST',headers:cab,body:corpo,redirect:'follow'});
+    const j = await r.json(); if(j && j.ok) return 'ok'; throw new Error('sem confirmação');
+  }catch(e){
+    try{ await fetch(CONFIG.ENDPOINT,{method:'POST',mode:'no-cors',headers:cab,body:corpo}); return 'enviado'; }
+    catch(e2){ return 'falhou'; }
+  }
+}
+async function finalizar(){
+  const envio = montarEnvio(); window.__envio = envio;
+  guardar('ressaca365_pendente', JSON.stringify(envio));
+  tela.innerHTML=''; document.getElementById('prog').style.width='100%'; document.getElementById('conta').textContent='';
+  tela.append(el('p',{class:'kicker'},'Só um instante'), el('h1',{},'Enviando as suas respostas'));
+  const estado = await enviar(envio);
+  if(estado==='falhou') return telaFalha(envio);
+  marcarRespondido(envio);
+  resultado(envio, estado);
+}
+function telaFalha(envio){
+  tela.innerHTML='';
+  tela.append(el('p',{class:'kicker'},'Não deu certo'), el('h1',{},'As respostas não foram enviadas'),
+    el('div',{class:'ajuda'},el('p',{},'Parece que a conexão caiu. As suas respostas continuam guardadas neste aparelho. Tente de novo.')),
+    el('div',{class:'acoes'}, el('button',{class:'principal',type:'button',onclick:async()=>{ const s=await enviar(envio); if(s==='falhou') return telaFalha(envio); marcarRespondido(envio); resultado(envio,s); }},'Tentar de novo')));
+}
+function resultado(e, estado){
+  tela.innerHTML='';
+  const T = {menor:'menor que num dia normal', igual:'igual à de um dia normal', maior:'maior que num dia normal'};
+  const grande = e.bebeu==='sim' ? {nenhuma:'Sem ressaca', leve:'Ressaca leve', forte:'Ressaca forte'}[e.ressaca] : 'Sem álcool ontem';
+  const linhas = [['Disposição para atividade física', T[e.disp_fisica]], ['Vontade de beber', T[e.vontade_beber]]];
+  if(e.bebeu==='sim') linhas.push(['"Nunca mais bebo"', e.nunca_mais==='sim' ? 'você disse' : 'você não disse']);
+  const nos = [el('p',{class:'kicker'},'Obrigada! A sua resposta de hoje'), el('div',{class:'grande',style:'font-size:clamp(40px,12vw,64px);margin:6px 0 16px'},grande)];
+  linhas.forEach(([n,v])=> nos.push(el('div',{class:'par'}, el('div',{class:'nome'},n), el('div',{style:'font-family:var(--serif);font-size:22px'},v))));
+  nos.push(el('div',{class:'ajuda',style:'margin-top:18px'},
+    el('p',{},'Você pode responder de novo em outro dia. A resposta que mais ajuda é a da manhã seguinte a uma noite em que você bebeu.'),
+    el('p',{},'O resultado geral sai no 365 Probabilidades. Quanto mais gente de idades diferentes responder, melhor a pesquisa.')));
+  const url = location.href.split('#')[0].split('?')[0];
+  const texto = 'Respondi à pesquisa do 365 Probabilidades sobre ressaca e idade. Leva 1 minuto, é anônima e vale para quem bebeu e para quem não bebeu.';
+  const aviso = el('div',{class:'erro',style:'color:var(--cinza)'});
+  nos.push(el('div',{class:'acoes'}, el('button',{class:'principal',type:'button',onclick:async()=>{
+    try{ if(navigator.share){ await navigator.share({title:'A ressaca piora com a idade?',text:texto,url}); return; } }catch(err){ if(err && err.name==='AbortError') return; }
+    try{ await navigator.clipboard.writeText(texto+' '+url); aviso.textContent='Texto copiado. É só colar onde quiser.'; }catch(err){ aviso.textContent=url; }
+  }},'Convidar mais gente')), aviso);
+  if(estado==='teste') nos.push(el('details',{}, el('summary',{},'Modo de teste · o que seria gravado'), el('pre',{},JSON.stringify(e,null,2))));
+  tela.append(...nos); window.scrollTo(0,0);
+}
+
+function inicio(){
+  if(!CONFIG.ENDPOINT) document.getElementById('aviso-teste').hidden=false;
+  if(Number(ler('ressaca365_n'))>0){
+    tela.append(el('p',{class:'kicker'},'365 Probabilidades'), el('h1',{},'Que bom ver você de novo'),
+      el('div',{class:'ajuda'},el('p',{},'Você já respondeu neste aparelho. Pode responder outra vez, pensando em como você está hoje.')),
+      el('div',{class:'opcoes'},
+        el('button',{class:'op',type:'button',onclick:mostrar},'Sou eu, quero responder de novo'),
+        el('button',{class:'op',type:'button',onclick:()=>{ outraPessoa=true; mostrar(); }},'É outra pessoa respondendo')));
+    return;
+  }
+  mostrar();
+}
+inicio();
+</script>
+</body>
+</html>

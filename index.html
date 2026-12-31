@@ -97,7 +97,7 @@ const SIMNAO = [['sim','Sim'],['nao','Não']];
 
 const PASSOS = [
   {id:'consentimento', tipo:'escolha', quando:primeira, kicker:'Bebeu ontem? Pesquisa de 1 minuto', titulo:'A ressaca piora com a idade?',
-   ajuda:'<p>Pesquisa independente de Ana Carolina Alexandrino, do projeto 365 Probabilidades, sobre como as pessoas se sentem no dia seguinte a uma noite em que beberam. Responda no dia seguinte, do jeito que você estiver, com ou sem ressaca.</p><p>É voluntária e anônima. Não pede nome, e-mail nem telefone, e os resultados serão publicados só em conjunto. A página guarda neste aparelho um código aleatório e as suas respostas que não mudam, como a idade, apenas para ligar as respostas da mesma pessoa em dias diferentes e não perguntar tudo de novo.</p><p>Esta pesquisa não incentiva o consumo de álcool.</p>',
+   ajuda:'<p>Pesquisa independente de Ana Carolina Alexandrino, do projeto 365 Probabilidades, sobre como as pessoas se sentem no dia seguinte a uma noite em que beberam. Responda no dia seguinte, do jeito que você estiver, com ou sem ressaca.</p><p>É voluntária e anônima. Não pede nome, e-mail nem telefone, e os resultados serão publicados só em conjunto.</p><p>Esta pesquisa não incentiva o consumo de álcool.</p>',
    opcoes:[['sim','Tenho 18 anos ou mais e aceito participar'],['nao','Não quero participar']]},
   {id:'idade', tipo:'numero', quando:primeira, kicker:'Sobre você', titulo:'Qual é a sua idade?', min:18, max:99, inteiro:true, unidade:'anos'},
   {id:'sexo', tipo:'escolha', quando:primeira, kicker:'Sobre você', titulo:'Sexo', opcoes:[['f','Feminino'],['m','Masculino'],['nd','Prefiro não dizer']]},

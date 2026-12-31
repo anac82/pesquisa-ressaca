@@ -83,31 +83,35 @@
    ============================================================ */
 const CONFIG = {
   ENDPOINT: 'https://script.google.com/macros/s/AKfycbz6ibophMo3dT7zReYX98OcVwIGt2kkqxNSISCZ3-kMnrHlUIl0QYIMFFVeu69_dKRP/exec',
-  VERSAO: '0.3-piloto'
+  VERSAO: '0.4-piloto'
 };
 
-const bebeu = r => r.bebeu === 'sim';
-const tem30 = r => Number(r.idade) >= 30;
+let volta = false;        // true quando a mesma pessoa volta e responde só o que muda de um dia para o outro
+const primeira = () => !volta;
+const bebeu = r => volta || r.bebeu === 'sim';
+const bebeu1 = r => !volta && r.bebeu === 'sim';
+const tem30 = r => !volta && Number(r.idade) >= 30;
+const NOTA = (id, titulo, lo, hi, quando) => ({id, tipo:'escala', kicker:'Hoje', titulo, lo, hi, quando});
 const COMPARA = [['menor','Menor'],['igual','Igual'],['maior','Maior']];
 const SIMNAO = [['sim','Sim'],['nao','Não']];
 
 const PASSOS = [
-  {id:'consentimento', tipo:'escolha', kicker:'Bebeu ontem? Pesquisa de 1 minuto', titulo:'A ressaca piora com a idade?',
-   ajuda:'<p>Pesquisa independente de Ana Carolina Alexandrino, do projeto 365 Probabilidades, sobre como as pessoas se sentem no dia seguinte a uma noite em que beberam. Responda no dia seguinte, do jeito que você estiver, com ou sem ressaca.</p><p>É voluntária e anônima. Não pede nome, e-mail nem telefone, e os resultados serão publicados só em conjunto. A página guarda um código aleatório neste aparelho, apenas para saber quando a mesma pessoa responde em dias diferentes.</p><p>Esta pesquisa não incentiva o consumo de álcool.</p>',
+  {id:'consentimento', tipo:'escolha', quando:primeira, kicker:'Bebeu ontem? Pesquisa de 1 minuto', titulo:'A ressaca piora com a idade?',
+   ajuda:'<p>Pesquisa independente de Ana Carolina Alexandrino, do projeto 365 Probabilidades, sobre como as pessoas se sentem no dia seguinte a uma noite em que beberam. Responda no dia seguinte, do jeito que você estiver, com ou sem ressaca.</p><p>É voluntária e anônima. Não pede nome, e-mail nem telefone, e os resultados serão publicados só em conjunto. A página guarda neste aparelho um código aleatório e as suas respostas que não mudam, como a idade, apenas para ligar as respostas da mesma pessoa em dias diferentes e não perguntar tudo de novo.</p><p>Esta pesquisa não incentiva o consumo de álcool.</p>',
    opcoes:[['sim','Tenho 18 anos ou mais e aceito participar'],['nao','Não quero participar']]},
-  {id:'idade', tipo:'numero', kicker:'Sobre você', titulo:'Qual é a sua idade?', min:18, max:99, inteiro:true, unidade:'anos'},
-  {id:'sexo', tipo:'escolha', kicker:'Sobre você', titulo:'Sexo', opcoes:[['f','Feminino'],['m','Masculino'],['nd','Prefiro não dizer']]},
+  {id:'idade', tipo:'numero', quando:primeira, kicker:'Sobre você', titulo:'Qual é a sua idade?', min:18, max:99, inteiro:true, unidade:'anos'},
+  {id:'sexo', tipo:'escolha', quando:primeira, kicker:'Sobre você', titulo:'Sexo', opcoes:[['f','Feminino'],['m','Masculino'],['nd','Prefiro não dizer']]},
   {id:'disp_fisica', tipo:'escolha', kicker:'Hoje', titulo:'Comparada a um dia normal, a sua disposição para atividade física hoje está', opcoes:COMPARA},
-  {id:'vontade_beber', tipo:'escolha', kicker:'Hoje', titulo:'Comparada a um dia normal, a sua vontade de beber álcool hoje está', opcoes:COMPARA},
+  {id:'vontade_beber', tipo:'escolha', quando:primeira, kicker:'Hoje', titulo:'Comparada a um dia normal, a sua vontade de beber álcool hoje está', opcoes:COMPARA},
   {id:'dormiu_menos', tipo:'escolha', kicker:'Hoje', titulo:'Você dormiu menos do que o normal esta noite?', opcoes:SIMNAO},
-  {id:'dia', tipo:'escolha', kicker:'Hoje', titulo:'O seu dia hoje é', opcoes:[['livre','Livre'],['algumas','Com algumas obrigações'],['cheio','Cheio']]},
-  {id:'bebeu', tipo:'escolha', kicker:'A noite passada', titulo:'Você bebeu álcool na noite passada?', opcoes:SIMNAO},
+  {id:'dia', tipo:'escolha', kicker:'Hoje', titulo:'O seu dia hoje é', opcoes:[['livre','Livre'],['algumas','Com algumas obrigações'],['cheio','Puxado']]},
+  {id:'bebeu', tipo:'escolha', quando:primeira, kicker:'A noite passada', titulo:'Você bebeu álcool na noite passada?', opcoes:SIMNAO},
   {id:'doses', tipo:'escolha', quando:bebeu, kicker:'A noite passada', titulo:'Quantas doses?',
    ajuda:'Uma dose equivale a 1 lata de cerveja, 1 taça de vinho ou espumante ou 1 dose de destilado. Um drinque costuma ter 1 ou 2 doses.',
    opcoes:[['1_2','1 ou 2'],['3_5','3 a 5'],['6_mais','6 ou mais']]},
-  {id:'efeito', tipo:'escolha', quando:bebeu, kicker:'A noite passada', titulo:'Você sentiu o efeito do álcool?', opcoes:[['nao','Não'],['pouco','Um pouco'],['muito','Muito']]},
-  {id:'ressaca', tipo:'escolha', quando:bebeu, kicker:'Hoje', titulo:'Como está a sua ressaca hoje?', opcoes:[['nenhuma','Nenhuma'],['leve','Leve'],['forte','Forte']]},
-  {id:'nunca_mais', tipo:'escolha', quando:bebeu, kicker:'Hoje', titulo:'Hoje você pensou ou disse "nunca mais bebo"?', opcoes:SIMNAO},
+  {id:'efeito', tipo:'escolha', quando:bebeu, kicker:'A noite passada', titulo:'Você ficou alto ou bêbado?', opcoes:[['nao','Não'],['pouco','Um pouco'],['muito','Muito']]},
+  NOTA('ressaca','De 0 a 10, como está a sua ressaca hoje?','Nenhuma ressaca','Ressaca extrema',bebeu),
+  {id:'nunca_mais', tipo:'escolha', quando:bebeu1, kicker:'Hoje', titulo:'Hoje você pensou ou disse "nunca mais bebo"?', opcoes:SIMNAO},
   {id:'crenca_25', tipo:'escolha', quando:tem30, pular:'Não bebo ou não sei dizer', kicker:'Para terminar', titulo:'Comparada aos seus 25 anos, a sua ressaca hoje em dia é', opcoes:[['melhor','Mais leve'],['igual','Igual'],['pior','Mais forte']]},
   {id:'bebe_25', tipo:'escolha', quando:tem30, pular:'Não bebo ou não sei dizer', kicker:'Para terminar', titulo:'Comparado aos seus 25 anos, numa noite de festa você hoje bebe', opcoes:[['menos','Menos'],['mesmo','O mesmo'],['mais','Mais']]}
 ];
@@ -138,6 +142,8 @@ function proximo(){
   atual = i; mostrar();
 }
 function voltar(){ if(!trilha.length) return; atual = trilha.pop(); mostrar(); }
+function comecar(){ atual = PASSOS.findIndex(p => !p.quando || p.quando(R)); mostrar(); }
+function lerFixas(){ try{ const f = JSON.parse(ler('ressaca365_fixas')||'null'); return (f && Number(f.idade)>=18) ? f : null; }catch(e){ return null; } }
 
 function cabecalho(p){
   const nos = [];
@@ -234,16 +240,17 @@ function codigoAparelho(){
 }
 function montarEnvio(){
   const p = {};
+  if(volta){ const f = lerFixas() || {}; ['idade','sexo','crenca_25','bebe_25'].forEach(k=>{ if(f[k]!==undefined) p[k]=f[k]; }); p.bebeu='sim'; }
   COLUNAS.forEach(c=>{ if(R[c]!==undefined) p[c]=R[c]; });
   p.id = novoId(); p.versao = CONFIG.VERSAO;
   p.aparelho = codigoAparelho();
   p.n_resposta_aparelho = outraPessoa ? 1 : (Number(ler('ressaca365_n'))||0) + 1;
   const d = new Date(); p.enviado_em_local = d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
   p.fuso_min = -d.getTimezoneOffset();
-  if(Number(R.idade)<30){ p.crenca_25='menos_de_30'; p.bebe_25='menos_de_30'; }
+  if(!volta && Number(R.idade)<30){ p.crenca_25='menos_de_30'; p.bebe_25='menos_de_30'; }
   return p;
 }
-function marcarRespondido(e){ if(!outraPessoa) guardar('ressaca365_n', String(e.n_resposta_aparelho)); try{ localStorage.removeItem('ressaca365_pendente'); }catch(x){} }
+function marcarRespondido(e){ if(!outraPessoa){ guardar('ressaca365_n', String(e.n_resposta_aparelho)); if(!volta) guardar('ressaca365_fixas', JSON.stringify({idade:e.idade, sexo:e.sexo, crenca_25:e.crenca_25, bebe_25:e.bebe_25})); } try{ localStorage.removeItem('ressaca365_pendente'); }catch(x){} }
 async function enviar(p){
   if(!CONFIG.ENDPOINT) return 'teste';
   const corpo = JSON.stringify(p), cab = {'Content-Type':'text/plain;charset=utf-8'};
@@ -274,13 +281,14 @@ function telaFalha(envio){
 function resultado(e, estado){
   tela.innerHTML='';
   const T = {menor:'menor que num dia normal', igual:'igual à de um dia normal', maior:'maior que num dia normal'};
-  const grande = e.bebeu==='sim' ? {nenhuma:'Sem ressaca', leve:'Ressaca leve', forte:'Ressaca forte'}[e.ressaca] : 'Sem álcool ontem';
-  const linhas = [['Disposição para atividade física', T[e.disp_fisica]], ['Vontade de beber', T[e.vontade_beber]]];
-  if(e.bebeu==='sim') linhas.push(['"Nunca mais bebo"', e.nunca_mais==='sim' ? 'você disse' : 'você não disse']);
+  const grande = e.bebeu==='sim' ? (Number(e.ressaca)===0 ? 'Sem ressaca' : 'Ressaca '+e.ressaca+' de 10') : 'Sem álcool ontem';
+  const linhas = [['Disposição para atividade física', T[e.disp_fisica]]];
+  if(e.vontade_beber) linhas.push(['Vontade de beber', T[e.vontade_beber]]);
+  if(e.nunca_mais) linhas.push(['"Nunca mais bebo"', e.nunca_mais==='sim' ? 'você disse' : 'você não disse']);
   const nos = [el('p',{class:'kicker'},'Obrigada! A sua resposta de hoje'), el('div',{class:'grande',style:'font-size:clamp(40px,12vw,64px);margin:6px 0 16px'},grande)];
   linhas.forEach(([n,v])=> nos.push(el('div',{class:'par'}, el('div',{class:'nome'},n), el('div',{style:'font-family:var(--serif);font-size:22px'},v))));
   nos.push(el('div',{class:'ajuda',style:'margin-top:18px'},
-    el('p',{},'Salve este link e responda de novo na próxima vez que você beber.'),
+    el('p',{},'Salve este link, ou adicione esta página à tela inicial do celular, e responda de novo na próxima vez que você beber. Da segunda vez em diante são só 6 perguntas.'),
     el('p',{},'O resultado geral sai no 365 Probabilidades. Quanto mais gente de idades diferentes responder, melhor a pesquisa.')));
   const url = location.href.split('#')[0].split('?')[0];
   const texto = 'Bebeu ontem? Respondi à pesquisa do 365 Probabilidades sobre ressaca e idade. Leva 1 minuto e é anônima.';
@@ -297,13 +305,13 @@ function inicio(){
   if(!CONFIG.ENDPOINT) document.getElementById('aviso-teste').hidden=false;
   if(Number(ler('ressaca365_n'))>0){
     tela.append(el('p',{class:'kicker'},'365 Probabilidades'), el('h1',{},'Que bom ver você de novo'),
-      el('div',{class:'ajuda'},el('p',{},'Você já respondeu neste aparelho. Se bebeu de novo ontem, responda outra vez, pensando em como você está hoje.')),
+      el('div',{class:'ajuda'},el('p',{},'Você já respondeu neste aparelho. Se bebeu ontem, responda de novo, pensando em como você está hoje. Agora são só 6 perguntas.')),
       el('div',{class:'opcoes'},
-        el('button',{class:'op',type:'button',onclick:mostrar},'Sou eu, quero responder de novo'),
-        el('button',{class:'op',type:'button',onclick:()=>{ outraPessoa=true; mostrar(); }},'É outra pessoa respondendo')));
+        el('button',{class:'op',type:'button',onclick:()=>{ volta = !!lerFixas(); comecar(); }},'Sou eu e bebi ontem'),
+        el('button',{class:'op',type:'button',onclick:()=>{ outraPessoa=true; comecar(); }},'É outra pessoa respondendo')));
     return;
   }
-  mostrar();
+  comecar();
 }
 inicio();
 </script>
